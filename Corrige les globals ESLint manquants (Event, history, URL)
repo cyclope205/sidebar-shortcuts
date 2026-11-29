@@ -11,9 +11,9 @@ export default [
         alert: "readonly", confirm: "readonly", setTimeout: "readonly",
         clearTimeout: "readonly", Node: "readonly", Element: "readonly",
         MutationObserver: "readonly", ResizeObserver: "readonly",
-        CustomEvent: "readonly", navigator: "readonly", Date: "readonly",
-        Intl: "readonly", Math: "readonly", JSON: "readonly", Promise: "readonly",
-        customElements: "readonly"
+        CustomEvent: "readonly", Event: "readonly", navigator: "readonly",
+        Date: "readonly", Intl: "readonly", Math: "readonly", JSON: "readonly",
+        Promise: "readonly", history: "readonly", URL: "readonly"
       }
     },
     rules: {
@@ -22,3 +22,4 @@ export default [
     }
   }
 ];
+

@@ -1,4 +1,5 @@
 """Tests for the per-entry panel path builder (_panel_path)."""
+
 from __future__ import annotations
 
 from custom_components.sidebar_shortcuts import _panel_path

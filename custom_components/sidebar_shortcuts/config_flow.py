@@ -10,7 +10,6 @@ from typing import Any
 from urllib.parse import urlparse
 
 import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import FlowResult
@@ -84,7 +83,12 @@ class SidebarShortcutsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title=name,
-                    data={CONF_NAME: name, CONF_URL: url, CONF_ICON: icon, CONF_LINK_MODE: link_mode},
+                    data={
+                        CONF_NAME: name,
+                        CONF_URL: url,
+                        CONF_ICON: icon,
+                        CONF_LINK_MODE: link_mode,
+                    },
                 )
 
         return self.async_show_form(
@@ -122,7 +126,12 @@ class SidebarShortcutsOptionsFlow(config_entries.OptionsFlow):
                 self.hass.config_entries.async_update_entry(
                     entry,
                     title=name,
-                    data={CONF_NAME: name, CONF_URL: url, CONF_ICON: icon, CONF_LINK_MODE: link_mode},
+                    data={
+                        CONF_NAME: name,
+                        CONF_URL: url,
+                        CONF_ICON: icon,
+                        CONF_LINK_MODE: link_mode,
+                    },
                 )
                 return self.async_create_entry(title="", data={})
 

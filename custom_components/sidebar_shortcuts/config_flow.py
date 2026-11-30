@@ -4,6 +4,7 @@ One config entry = one shortcut. Adding another shortcut means adding
 another instance of this integration (Settings -> Devices & services ->
 Add integration -> Sidebar Shortcuts).
 """
+
 from __future__ import annotations
 
 from typing import Any
@@ -42,9 +43,7 @@ def _schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
             vol.Required(CONF_URL, default=defaults.get(CONF_URL, "")): str,
             vol.Optional(
                 CONF_ICON, default=defaults.get(CONF_ICON, DEFAULT_ICON)
-            ): selector.IconSelector(
-                selector.IconSelectorConfig(placeholder=DEFAULT_ICON)
-            ),
+            ): selector.IconSelector(selector.IconSelectorConfig(placeholder=DEFAULT_ICON)),
             vol.Optional(
                 CONF_LINK_MODE, default=defaults.get(CONF_LINK_MODE, LINK_MODE_AUTO)
             ): selector.SelectSelector(
@@ -63,9 +62,7 @@ class SidebarShortcutsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
 
-    async def async_step_user(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         errors: dict[str, str] = {}
 
         if user_input is not None:
@@ -91,9 +88,7 @@ class SidebarShortcutsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     },
                 )
 
-        return self.async_show_form(
-            step_id="user", data_schema=_schema(user_input), errors=errors
-        )
+        return self.async_show_form(step_id="user", data_schema=_schema(user_input), errors=errors)
 
     @staticmethod
     @callback
@@ -106,9 +101,7 @@ class SidebarShortcutsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 class SidebarShortcutsOptionsFlow(config_entries.OptionsFlow):
     """Let the user edit an existing shortcut's name/URL/icon."""
 
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> FlowResult:
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         errors: dict[str, str] = {}
         entry = self.config_entry
 

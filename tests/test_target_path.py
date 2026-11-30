@@ -1,4 +1,5 @@
 """Tests for the internal-target extraction (_target_path)."""
+
 from __future__ import annotations
 
 from custom_components.sidebar_shortcuts import _target_path

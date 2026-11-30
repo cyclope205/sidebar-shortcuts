@@ -30,6 +30,7 @@ iframe-based version - no YAML is written or required, and no restart
 is needed to add/edit/remove a shortcut after the integration itself is
 installed.
 """
+
 from __future__ import annotations
 
 import json
@@ -71,9 +72,7 @@ def _manifest_version() -> str:
     running stale JS after an update, even past a restart.
     """
     try:
-        manifest = json.loads(
-            (Path(__file__).parent / "manifest.json").read_text(encoding="utf-8")
-        )
+        manifest = json.loads((Path(__file__).parent / "manifest.json").read_text(encoding="utf-8"))
         return str(manifest.get("version", "0"))
     except (OSError, ValueError):
         return "0"
@@ -110,9 +109,7 @@ async def _async_register_static_path(hass: HomeAssistant) -> None:
     hass.data.setdefault(DOMAIN, {})["_static_registered"] = True
 
     js_path = str(Path(__file__).parent / "www" / "sidebar-shortcut-redirect.js")
-    await hass.http.async_register_static_paths(
-        [StaticPathConfig(STATIC_URL_PATH, js_path, True)]
-    )
+    await hass.http.async_register_static_paths([StaticPathConfig(STATIC_URL_PATH, js_path, True)])
 
 
 async def _register_panel(

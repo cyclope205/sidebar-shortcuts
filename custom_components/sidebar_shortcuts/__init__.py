@@ -109,7 +109,16 @@ async def _async_register_static_path(hass: HomeAssistant) -> None:
     hass.data.setdefault(DOMAIN, {})["_static_registered"] = True
 
     js_path = str(Path(__file__).parent / "www" / "sidebar-shortcut-redirect.js")
-    await hass.http.async_register_static_paths([StaticPathConfig(STATIC_URL_PATH, js_path, True)])
+    try:
+        await hass.http.async_register_static_paths(
+            [StaticPathConfig(STATIC_URL_PATH, js_path, True)]
+        )
+    except Exception:
+        # Le marqueur reste positionne AVANT l'await (evite un double
+        # enregistrement si deux appels se chevauchent), mais on le retire
+        # si l'enregistrement echoue pour qu'un essai ulterieur puisse reessayer.
+        hass.data[DOMAIN].pop("_static_registered", None)
+        raise
 
 
 async def _register_panel(

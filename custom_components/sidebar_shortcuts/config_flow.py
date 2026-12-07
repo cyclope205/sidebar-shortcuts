@@ -116,6 +116,16 @@ class SidebarShortcutsOptionsFlow(config_entries.OptionsFlow):
             except ValueError:
                 errors["base"] = "invalid_url"
             else:
+                # Garde l'unique_id aligne sur nom/URL (il en est derive dans
+                # async_step_user). Si une autre entree possede deja ce nouvel
+                # id, on conserve l'actuel plutot que de creer un conflit.
+                new_unique_id = f"{name.lower()}::{url}"
+                clash = self.hass.config_entries.async_entry_for_domain_unique_id(
+                    entry.domain, new_unique_id
+                )
+                unique_id_kwargs: dict[str, Any] = {}
+                if clash is None or clash.entry_id == entry.entry_id:
+                    unique_id_kwargs["unique_id"] = new_unique_id
                 self.hass.config_entries.async_update_entry(
                     entry,
                     title=name,
@@ -125,6 +135,7 @@ class SidebarShortcutsOptionsFlow(config_entries.OptionsFlow):
                         CONF_ICON: icon,
                         CONF_LINK_MODE: link_mode,
                     },
+                    **unique_id_kwargs,
                 )
                 return self.async_create_entry(title="", data={})
 

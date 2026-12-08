@@ -27,6 +27,56 @@
  * before this field existed have no link_mode in their config, so
  * they fall through to "auto" and keep behaving exactly as before.
  */
+function isExternalLink(config) {
+  const linkMode = config.link_mode || "auto";
+  if (linkMode === "internal") {
+    return false;
+  }
+  if (linkMode === "external") {
+    return true;
+  }
+  try {
+    return new URL(config.url, window.location.href).origin !== window.location.origin;
+  } catch (e) {
+    return true;
+  }
+}
+
+/*
+ * Open external shortcuts directly from the tap on the sidebar item:
+ * window.open() called later, from the panel, can be refused (iPhone).
+ * Anything else (internal shortcut, other menu entry) is left untouched
+ * and goes through the panel below, as before.
+ */
+function onSidebarClick(event) {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+    return;
+  }
+  const link = event
+    .composedPath()
+    .find((node) => node.tagName === "A" || node.tagName === "HA-LIST-ITEM-BUTTON");
+  const href = link && (link.getAttribute("href") || link.href);
+  if (!href) {
+    return;
+  }
+  const path = new URL(href, window.location.href).pathname.slice(1);
+  if (!path.startsWith("shortcut-")) {
+    return;
+  }
+  const config = document.querySelector("home-assistant")?.hass?.panels?.[path]?.config;
+  if (!config?.url || !isExternalLink(config)) {
+    return;
+  }
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  window.open(config.url, "_blank", "noopener");
+}
+
+if (!window.sidebarShortcutClickListener) {
+  window.sidebarShortcutClickListener = true;
+  window.addEventListener("click", onSidebarClick, true);
+}
+
 class SidebarShortcutRedirect extends HTMLElement {
   connectedCallback() {
     if (this._info) {
@@ -45,21 +95,7 @@ class SidebarShortcutRedirect extends HTMLElement {
   _navigate() {
     const config = this._info.config;
     const url = config.url;
-    const linkMode = config.link_mode || "auto";
-
-    let isExternal;
-    if (linkMode === "internal") {
-      isExternal = false;
-    } else if (linkMode === "external") {
-      isExternal = true;
-    } else {
-      isExternal = true;
-      try {
-        isExternal = new URL(url, window.location.href).origin !== window.location.origin;
-      } catch (e) {
-        isExternal = true;
-      }
-    }
+    const isExternal = isExternalLink(config);
 
     if (isExternal) {
       window.open(url, "_blank", "noopener");
@@ -87,4 +123,6 @@ class SidebarShortcutRedirect extends HTMLElement {
   }
 }
 
-customElements.define("sidebar-shortcut-redirect", SidebarShortcutRedirect);
+if (!customElements.get("sidebar-shortcut-redirect")) {
+  customElements.define("sidebar-shortcut-redirect", SidebarShortcutRedirect);
+}

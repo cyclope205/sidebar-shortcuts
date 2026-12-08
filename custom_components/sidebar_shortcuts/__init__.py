@@ -154,6 +154,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Register this shortcut's sidebar panel."""
     hass.data.setdefault(DOMAIN, {})
     await _async_register_static_path(hass)
+    # Charge aussi le module a l'ouverture du frontend (ecoute du clic dans le
+    # menu). URL distincte de module_url : le panneau garde son propre chargement.
+    frontend.add_extra_js_url(hass, f"{STATIC_URL_PATH}?v={MODULE_VERSION}&preload=1")
 
     path = _panel_path(entry.entry_id)
     name = entry.data[CONF_NAME]

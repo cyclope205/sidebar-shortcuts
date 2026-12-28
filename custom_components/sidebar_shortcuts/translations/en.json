@@ -13,7 +13,7 @@
       }
     },
     "error": {
-      "invalid_url": "The URL must start with http:// or https://"
+      "invalid_url": "The URL must start with http://, https:// or /"
     },
     "abort": {
       "already_configured": "This shortcut already exists"
@@ -32,7 +32,7 @@
       }
     },
     "error": {
-      "invalid_url": "The URL must start with http:// or https://"
+      "invalid_url": "The URL must start with http://, https:// or /"
     }
   },
   "selector": {

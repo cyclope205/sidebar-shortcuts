@@ -51,7 +51,7 @@ Add shortcuts to any page — inside Home Assistant or on another site/device �
 
 ### What it does
 
-Give it a name, paste a full URL — `http://` or `https://` (e.g. `https://homeassistant.local:8123/lovelace/xceed` or `http://192.168.0.38:8123/config/integrations`) — and the shortcut shows up immediately in the sidebar.
+Give it a name, paste a full URL — `http://` or `https://` (e.g. `https://homeassistant.local:8123/lovelace/xceed` or `http://192.168.0.38:8123/config/integrations`) — or just a path such as `/config/devices` — and the shortcut shows up immediately in the sidebar.
 
 - **Internal link** (a page on your own Home Assistant instance): navigation happens in place, inside the Home Assistant page itself — the same principle as `panel_custom` + `panel-redirect.js`, not an iframe — so it works everywhere your Home Assistant is reachable (local network, remote HTTPS access, Nabu Casa...), with none of the mixed-content restrictions an iframe has.
 - **External link** (another site, a NAS, a router...): it opens in a new browser tab, exactly like a normal link. No iframe limitations (X-Frame-Options, mixed content) apply since the page is never embedded in Home Assistant.
@@ -97,7 +97,7 @@ Copy the `custom_components/sidebar_shortcuts` folder into `/config/custom_compo
 1. **Settings → Devices & services → Add integration → Sidebar Shortcuts.**
 2. Fill in:
    - **Name**: the text shown in the sidebar;
-   - **URL**: the full address of the page (`http://...` or `https://...`) — internal to Home Assistant or external (NAS, router, another site);
+   - **URL**: the full address of the page (`http://...` or `https://...`), or a path starting with `/` (e.g. `/config/devices`) to stay on whatever address you are currently using — internal to Home Assistant or external (NAS, router, another site);
    - **Icon** *(optional)*: Home Assistant's native icon picker, with a live preview — [Material Design Icons](https://pictogrammers.com/library/mdi/) (`mdi:...`) and any extra icon pack you have installed (e.g. [Custom brand icons](https://github.com/elax46/custom-brand-icons), `phu:` prefix). Default: `mdi:link-variant`.
    - **Link mode** *(optional)*: "Auto" (default, detects internal vs. external automatically), "Always internal" or "Always external" — see above.
 3. Confirm: the shortcut appears right away in the sidebar, no restart needed.
@@ -139,7 +139,7 @@ See [LICENSE](LICENSE).
 
 ### Ce que ça fait
 
-Donnez un nom, collez une URL complète — `http://` ou `https://` (par exemple `https://homeassistant.local:8123/lovelace/xceed` ou `http://192.168.0.38:8123/config/integrations`) — et le raccourci apparaît immédiatement dans la barre latérale.
+Donnez un nom, collez une URL complète — `http://` ou `https://` (par exemple `https://homeassistant.local:8123/lovelace/xceed` ou `http://192.168.0.38:8123/config/integrations`) ou simplement un chemin comme `/config/devices` — et le raccourci apparaît immédiatement dans la barre latérale.
 
 - **Lien interne** (une page de votre propre Home Assistant) : la navigation se fait en interne, dans la page Home Assistant elle-même — le même principe que `panel_custom` + `panel-redirect.js`, pas une iframe — donc ça fonctionne partout où votre Home Assistant est accessible (réseau local, accès distant en HTTPS, Nabu Casa...), sans les restrictions de contenu mixte qu'une iframe impose.
 - **Lien externe** (un autre site, un NAS, un routeur...) : il s'ouvre dans un nouvel onglet du navigateur, comme un lien classique. Aucune limite d'iframe (X-Frame-Options, contenu mixte) puisque la page n'est jamais intégrée dans Home Assistant.
@@ -185,7 +185,7 @@ Copiez le dossier `custom_components/sidebar_shortcuts` dans `/config/custom_com
 1. **Paramètres → Appareils et services → Ajouter une intégration → Sidebar Shortcuts.**
 2. Renseignez :
    - **Nom** : le texte affiché dans le menu latéral ;
-   - **URL** : l'adresse complète de la page (`http://...` ou `https://...`) — interne à Home Assistant ou externe (NAS, routeur, autre site) ;
+   - **URL** : l'adresse complète de la page (`http://...` ou `https://...`), ou un chemin commençant par `/` (par exemple `/config/devices`) pour rester sur l'adresse en cours d'utilisation — interne à Home Assistant ou externe (NAS, routeur, autre site) ;
    - **Icône** *(optionnel)* : sélecteur d'icône natif Home Assistant, avec aperçu en temps réel — icônes [Material Design Icons](https://pictogrammers.com/library/mdi/) (`mdi:...`) et tout pack d'icônes additionnel installé (par exemple [Custom brand icons](https://github.com/elax46/custom-brand-icons), préfixe `phu:`). Par défaut : `mdi:link-variant`.
    - **Mode du lien** *(optionnel)* : "Automatique" (par défaut, détecte interne/externe automatiquement), "Toujours interne" ou "Toujours externe" — voir ci-dessus.
 3. Validez : le raccourci apparaît aussitôt dans la barre latérale, sans redémarrage.

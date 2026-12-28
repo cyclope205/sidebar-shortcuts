@@ -13,7 +13,7 @@
       }
     },
     "error": {
-      "invalid_url": "L'URL doit commencer par http:// ou https://"
+      "invalid_url": "L'URL doit commencer par http://, https:// ou /"
     },
     "abort": {
       "already_configured": "Ce raccourci existe déjà"
@@ -32,7 +32,7 @@
       }
     },
     "error": {
-      "invalid_url": "L'URL doit commencer par http:// ou https://"
+      "invalid_url": "L'URL doit commencer par http://, https:// ou /"
     }
   },
   "selector": {

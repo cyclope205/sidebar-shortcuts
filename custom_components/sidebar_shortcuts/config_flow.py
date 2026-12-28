@@ -29,7 +29,16 @@ from .const import (
 
 
 def _validate_url(url: str) -> None:
-    """Raise ValueError if the URL is not a valid absolute http(s) URL."""
+    """Raise ValueError unless the URL is absolute http(s) or host-relative.
+
+    A host-relative URL ("/config/devices") stays on whatever address Home
+    Assistant is currently reached from. "//host" is rejected, as are the
+    backslashes and control characters browsers can turn into "//host".
+    """
+    if url.startswith("/"):
+        if url.startswith("//") or "\\" in url or not url.isprintable():
+            raise ValueError("invalid_url")
+        return
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         raise ValueError("invalid_url")
